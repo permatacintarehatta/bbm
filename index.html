@@ -41,7 +41,7 @@
         async function login() {
             const nip = document.getElementById('nip').value;
             // Ganti URL ini dengan URL Web App GAS kamu
-            const url = "URL_WEB_APP_GAS_KAMU_DI_SINI?mode=api&action=checkLogin&nip=" + nip;
+            const url = "https://script.google.com/macros/s/AKfycbzlS4nDqqSmt96FH7rziMsOpKlLMlBUFfTszH66F3ml3u57GzABH7WGv5JXXPLbXg5B/exec?mode=api&action=checkLogin&nip=" + nip;
             
             const res = await fetch(url);
             const data = await res.json();
