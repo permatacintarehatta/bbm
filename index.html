@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login BBM</title>
+    <style>
+        body {
+            margin: 0; height: 100vh; display: flex; align-items: center; justify-content: center;
+            background: linear-gradient(135deg, #662D8C, #ED1E79); /* Gradien Ungu */
+            font-family: 'Inter', sans-serif;
+        }
+        .login-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            width: 90%; max-width: 350px;
+            color: white;
+            text-align: center;
+        }
+        input {
+            width: 100%; padding: 12px; margin: 20px 0; border-radius: 10px;
+            border: none; background: rgba(255, 255, 255, 0.2); color: white;
+        }
+        button {
+            width: 100%; padding: 12px; border-radius: 10px; border: none;
+            background: white; color: #662D8C; font-weight: bold; cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-card">
+        <h2>Login Pegawai</h2>
+        <input type="text" id="nip" placeholder="Masukkan NIP/NRP">
+        <button onclick="login()">Masuk</button>
+    </div>
+
+    <script>
+        async function login() {
+            const nip = document.getElementById('nip').value;
+            // Ganti URL ini dengan URL Web App GAS kamu
+            const url = "URL_WEB_APP_GAS_KAMU_DI_SINI?mode=api&action=checkLogin&nip=" + nip;
+            
+            const res = await fetch(url);
+            const data = await res.json();
+            
+            if(data.success) {
+                localStorage.setItem('user', JSON.stringify(data.user));
+                alert('Selamat Datang ' + data.user.nama);
+                // Redirect ke Dashboard setelah ini
+            } else {
+                alert(data.message);
+            }
+        }
+    </script>
+</body>
+</html>
